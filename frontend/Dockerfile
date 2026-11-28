@@ -16,7 +16,7 @@ COPY . .
 RUN rm -rf node_modules/.vite && npm run build
 
 # Production stage
-FROM docker.io/library/nginx:alpine
+FROM docker.io/library/nginx:1.31-alpine
 
 # Copy built files from build stage
 COPY --from=build /app/dist /usr/share/nginx/html
