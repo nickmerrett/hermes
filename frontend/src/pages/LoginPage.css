@@ -114,3 +114,11 @@
   font-size: 13px;
   margin: 0;
 }
+
+.login-sso-button {
+  display: block;
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+  margin-bottom: 20px;
+}

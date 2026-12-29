@@ -5,6 +5,7 @@ import { AuthProvider } from './contexts/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import App from './App'
 import LoginPage from './pages/LoginPage'
+import SsoCallbackPage from './pages/SsoCallbackPage'
 import AddCustomerPage from './pages/AddCustomerPage'
 import ExecutiveDashboardPage from './pages/ExecutiveDashboard/ExecutiveDashboardPage'
 import AnalyticsDashboardPage from './pages/AnalyticsDashboard/AnalyticsDashboardPage'
@@ -17,6 +18,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/auth/callback" element={<SsoCallbackPage />} />
           <Route path="/" element={
             <ProtectedRoute>
               <App />
