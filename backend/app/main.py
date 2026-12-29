@@ -30,7 +30,7 @@ from app.core.database import init_db, get_db
 from app.core.limiter import limiter
 from app.core.vector_store import get_vector_store
 from app.models import schemas
-from app.api import customers, feed, sources, jobs, search, analytics, customer_research, settings as settings_api, testing, gmail, executive_relationship, auth, rss, mcp as mcp_api
+from app.api import customers, feed, sources, jobs, search, analytics, customer_research, settings as settings_api, testing, gmail, executive_relationship, auth, oidc, rss, mcp as mcp_api
 from app import __version__
 
 # Configure logging
@@ -132,6 +132,7 @@ app.add_middleware(
 
 # Include routers
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
+app.include_router(oidc.router, prefix="/api/auth/oidc", tags=["auth"])
 app.include_router(rss.router, prefix="/api/rss", tags=["rss"])
 app.include_router(customers.router, prefix="/api/customers", tags=["customers"])
 app.include_router(feed.router, prefix="/api/feed", tags=["feed"])

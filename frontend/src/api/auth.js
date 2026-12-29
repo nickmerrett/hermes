@@ -83,8 +83,22 @@ apiClient.interceptors.response.use(
   }
 )
 
+// Full-page navigation target that starts single sign-on (it is a redirect chain, not an XHR)
+export const oidcLoginUrl = (next = '/') =>
+  `${API_URL}/auth/oidc/login?next=${encodeURIComponent(next)}`
+
 // Auth API functions
 export const authApi = {
+  // Is single sign-on configured on the backend?
+  oidcStatus: () => {
+    return authAxios.get('/auth/oidc/status')
+  },
+
+  // Swap the one-time ticket from the SSO callback for Hermes tokens
+  oidcExchange: (ticket) => {
+    return authAxios.post('/auth/oidc/exchange', { ticket })
+  },
+
   // Login
   login: (email, password) => {
     return authAxios.post('/auth/login', { email, password })

@@ -195,6 +195,10 @@ class User(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     last_login = Column(DateTime, nullable=True)
+    # Identity-provider subject bound on the first OIDC login. Later OIDC logins must present the
+    # same subject, so changing an email at the provider cannot take over another account.
+    # Clear it (UPDATE users SET oidc_sub = NULL ...) to re-link a user.
+    oidc_sub = Column(String(255), nullable=True)
 
     # Relationships
     rss_tokens = relationship("RSSFeedToken", back_populates="user", cascade="all, delete-orphan")

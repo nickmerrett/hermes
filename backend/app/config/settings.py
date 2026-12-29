@@ -44,6 +44,13 @@ class Settings(BaseSettings):
     first_admin_email: str = ""
     first_admin_password: str = ""
 
+    # OpenID Connect single sign-on (e.g. Authelia). All four must be set to enable it;
+    # password login keeps working either way (break-glass).
+    oidc_issuer: str = ""  # e.g. https://auth.nmerrett.net (must match the provider's "issuer" exactly)
+    oidc_client_id: str = ""
+    oidc_client_secret: str = ""
+    oidc_redirect_uri: str = ""  # e.g. https://hermes.nmerrett.net/api/auth/oidc/callback (registered with the provider)
+
     # Third-party services (optional)
     proxycurl_api_key: str = ""  # For LinkedIn data (deprecated)
 
@@ -119,6 +126,11 @@ class Settings(BaseSettings):
     def database_url(self) -> str:
         """SQLite database URL"""
         return f"sqlite:///{self.database_path}"
+
+    @property
+    def oidc_enabled(self) -> bool:
+        """True when every OIDC setting is present"""
+        return all([self.oidc_issuer, self.oidc_client_id, self.oidc_client_secret, self.oidc_redirect_uri])
 
     @property
     def is_development(self) -> bool:

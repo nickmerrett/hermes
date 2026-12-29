@@ -6,6 +6,8 @@ const AuthContext = createContext(null)
 
 const TOKEN_KEY = 'hermes_access_token'
 const REFRESH_TOKEN_KEY = 'hermes_refresh_token'
+// Set by logout so the login page does not immediately sign the user back in through SSO
+export const SKIP_SSO_KEY = 'hermes_skip_sso'
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
@@ -122,6 +124,7 @@ export function AuthProvider({ children }) {
 
       localStorage.setItem(TOKEN_KEY, access_token)
       localStorage.setItem(REFRESH_TOKEN_KEY, refresh_token)
+      sessionStorage.removeItem(SKIP_SSO_KEY)
       setAuthToken(access_token)
 
       const userInfo = getUserFromToken(access_token)
@@ -135,8 +138,19 @@ export function AuthProvider({ children }) {
     }
   }
 
+  // Adopt tokens obtained outside the password form (single sign-on)
+  const loginWithTokens = useCallback((accessToken, refreshTokenValue) => {
+    localStorage.setItem(TOKEN_KEY, accessToken)
+    localStorage.setItem(REFRESH_TOKEN_KEY, refreshTokenValue)
+    sessionStorage.removeItem(SKIP_SSO_KEY)
+    setAuthToken(accessToken)
+    setUser(getUserFromToken(accessToken))
+    setError(null)
+  }, [getUserFromToken])
+
   // Logout function
   const logout = useCallback(() => {
+    sessionStorage.setItem(SKIP_SSO_KEY, '1')
     localStorage.removeItem(TOKEN_KEY)
     localStorage.removeItem(REFRESH_TOKEN_KEY)
     setAuthToken(null)
@@ -157,6 +171,7 @@ export function AuthProvider({ children }) {
     isLoading,
     error,
     login,
+    loginWithTokens,
     logout,
     refreshToken
   }

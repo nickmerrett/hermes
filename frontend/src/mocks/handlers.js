@@ -81,6 +81,9 @@ export const mockTokens = {
 
 // Auth handlers
 const authHandlers = [
+  // Single sign-on is off by default in tests; individual tests override this
+  http.get(`${API_URL}/auth/oidc/status`, () => HttpResponse.json({ enabled: false })),
+
   // Login
   http.post(`${API_URL}/auth/login`, async ({ request }) => {
     const body = await request.json()
